@@ -1,0 +1,33 @@
+# .github/workflows/learn-github-actions.yml
+
+# 1. Имя workflow
+name: Learn GitHub Actions
+
+# 2. Триггер: запускается при каждом push в ветку main
+on:
+  push:
+    branches: [ "main" ]
+
+# 3. Задачи (jobs)
+jobs:
+  # ID задачи, может быть любым
+  explore-actions:
+    # Название задачи, которое будет отображаться в интерфейсе GitHub
+    name: Explore GitHub Actions
+    # На каком виртуальном сервере запускать (Ubuntu)
+    runs-on: ubuntu-latest
+
+    # Шаги, которые будут выполнены последовательно
+    steps:
+      # Стандартное действие: скачать код репозитория в раннер
+      - name: Checkout repository code
+        uses: actions/checkout@v6
+
+      # Простая команда: выполнить в терминале
+      - name: List files in the repository
+        run: |
+          echo "The repository has been cloned to the runner."
+          ls ${{ github.workspace }}
+
+      - name: Print a message
+        run: echo "🎉 This job was triggered by a ${{ github.event_name }} event."
