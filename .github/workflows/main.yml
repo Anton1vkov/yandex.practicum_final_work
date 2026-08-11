@@ -22,7 +22,8 @@ jobs:
       # Стандартное действие: скачать код репозитория в раннер
       - name: Checkout repository code
         uses: actions/checkout@v6
-
+        with:
+         submodules: false
       # Простая команда: выполнить в терминале
       - name: List files in the repository
         run: |
